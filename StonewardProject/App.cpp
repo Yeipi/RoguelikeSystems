@@ -105,11 +105,18 @@ void App::Render()
 void App::GenerateRooms()
 {
   m_rooms.clear();
+  Vector2u roomSize;
   for (uint32 i = 0; i < m_roomCount; ++i)
   {
+    //Generate random room size within min/max range.
+    roomSize.x = static_cast<uint32>(Random(static_cast<float>(m_minMaxCollumns.x),
+                                            static_cast<float>(m_minMaxCollumns.y)));
+    roomSize.y = static_cast<uint32>(Random(static_cast<float>(m_minMaxRows.x), 
+                                            static_cast<float>(m_minMaxRows.y)));
+
     auto room = m_rooms.emplace_back(std::make_shared<Room>(Vector2{ 0.0f, 0.0f },
-                                                            m_tileSize,
-                                                            sf::Color::White));
+                                                            roomSize,
+                                                            sf::Color::Red));
 
     Vector2 pos = GetRandomPointInCircle(m_circleRadius);
     pos += Vector2(ScreenCenter);
@@ -123,7 +130,8 @@ void App::SetUI()
   
   if (ImGui::TreeNode("Room Generation"))
   {
-    ImGui::InputFloat2("Tile Size", &m_tileSize.x);
+    ImGui::InputInt2("Min/Max Collumns", &m_minMaxCollumns.x);
+    ImGui::InputInt2("Min/Max Rows", &m_minMaxRows.x);
     ImGui::InputScalar("Room Count", ImGuiDataType_U32, &m_roomCount);
     ImGui::InputScalar("Circle Radius", ImGuiDataType_U32, &m_circleRadius);
     if (ImGui::Button("Generate Rooms (R)"))

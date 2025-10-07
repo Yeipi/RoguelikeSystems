@@ -7,10 +7,13 @@
 // Define some commonly used types.
 template <typename T>
 using ShrdPtr = std::shared_ptr<T>;
+template <typename T>
+using Vector = std::vector<T>;
 using int32 = int32_t;
 using uint32 = uint32_t;
 using uint8 = uint8_t;
 using Vector2 = sf::Vector2f;
+using Vector2u = sf::Vector2u;
 
 // Define constant variables.
 constexpr float PI = 3.141592f;

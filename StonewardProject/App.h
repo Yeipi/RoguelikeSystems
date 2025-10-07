@@ -83,8 +83,10 @@ private:
   static const sf::Vector2u ScreenSize;   // Screen dimensions
   static const sf::Vector2u ScreenCenter; // Screen center point
 
-  Vector2 m_tileSize = { 4.0f, 4.0f }; // Size of each room
+  //Vector2u m_tilesPerRoom = { 3, 3 }; // Size of each room
   uint32 m_roomCount = 100;           // Number of rooms to generate
   uint32 m_circleRadius = 150;         // Radius of the circle within which rooms are placed
+  sf::Vector2i m_minMaxCollumns = { 3, 7 }; // Min and max number of columns per room.
+  sf::Vector2i m_minMaxRows = { 3, 7 }; // Min and max number of rows per room.
 };
 
