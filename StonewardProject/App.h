@@ -88,5 +88,7 @@ private:
   uint32 m_circleRadius = 150;         // Radius of the circle within which rooms are placed
   sf::Vector2i m_minMaxCollumns = { 3, 7 }; // Min and max number of columns per room.
   sf::Vector2i m_minMaxRows = { 3, 7 }; // Min and max number of rows per room.
+  uint32 m_seed = 2462195450; // Seed for random number generation.
+  bool m_useRandomSeed = false;
 };
 

@@ -18,8 +18,8 @@ using Vector2u = sf::Vector2u;
 // Define constant variables.
 constexpr float PI = 3.141592f;
 
-float Random(float _min, float _max);
+float Random(float _min, float _max, uint32 _seed);
 
-int32 Random(int32 _min, int32 _max);
+int32 Random(int32 _min, int32 _max, uint32 _seed);
 
-Vector2 GetRandomPointInCircle(uint32 _radius);
+Vector2 GetRandomPointInCircle(uint32 _radius, uint32 _seed);
